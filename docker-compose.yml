@@ -4,7 +4,7 @@ services:
     container_name: bona_ngrok        # <-- Tu app web ahora tiene este nombre
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "8082:8080"
     volumes:
       - ./data:/app/data
       - ./app:/app/app
@@ -17,9 +17,9 @@ services:
     restart: unless-stopped
     command:
       - "http"
-      - "--domain=surcharge-subtract-footer.ngrok-free.dev"
+      - "--domain=${NGROK_DOMAIN}"
       - "bona_ngrok:8080"
     environment:
-      - NGROK_AUTHTOKEN=3Jw7Hf1rpR6WcsiIRp8RwQYbFwu_81ygTniqaiWkmRbLihVfD
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN}
     depends_on:
       - bona-app

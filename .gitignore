@@ -1,15 +1,27 @@
 # Archivos de credenciales y claves
-credentials.json
+credentials*.json
 app/credentials.json
+*.key
+*.pem
 .env
+.env.*
+!.env.example
 
-# Bases de datos SQLite
+# Bases de datos SQLite y backups
 *.db
-*.sqlite3
+*.sqlite*
 data/
 app/data/
+backups/
+
+# Node / Build / Logs
+node_modules/
+dist/
+build/
+*.log
 
 # Caché de Python y contenedores
 __pycache__/
 *.py[cod]
+venv/
 .venv/
